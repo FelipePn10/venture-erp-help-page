@@ -23,6 +23,8 @@ Formalizar o pedido interno de compra e transformá-lo em pedidos de compra por 
 1. Crie a solicitação (empresa, solicitante) com um ou mais **itens** (quantidade, UM, preço sugerido).
 2. Abra a solicitação e adicione itens, se necessário.
 3. Em **Gerar pedidos**, informe a **quantidade a atender** e (opcional) o **fornecedor** de cada item (busca por nome) — em branco, usa o **preferencial** (VSUP0130). A quantidade a atender não passa do saldo da linha. Linhas com **Sem fornecedor** ficam de fora, com o motivo na mensagem. Se nenhuma linha virar pedido, a geração é recusada e a mensagem diz o motivo de cada linha. O sistema agrupa por fornecedor e gera um pedido por grupo, registrando o atendimento de volta na solicitação.
+4. **Clicar duas vezes não compra duas vezes.** O saldo é levado na hora de gerar: se dois compradores atendem a mesma linha ao mesmo tempo, só um pedido sai, e o outro vê "o saldo da requisição já foi atendido por outro pedido".
+5. **Pedido cancelado devolve o saldo.** Quando o pedido é cancelado na [VPDC0200](/suprimento/vpdc0200), ou a linha sai do pedido antes da aprovação, a quantidade volta para a solicitação, que pode ser atendida de novo. Eliminar o saldo de uma linha já aprovada não devolve.
 
 ## Observações importantes
 

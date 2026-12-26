@@ -82,6 +82,11 @@ Clique no número da OF (por exemplo, **OF 44**) para abrir a ordem ligada.
 - Se a bucha ficou pronta **antes** de a OF do RN existir (a bucha foi liberada primeiro), a reserva acontece quando a OF do RN é criada.
 - Uma OF de bucha em lote agrupado abastece mais de um RN: cada OF de RN recebe só a sua parte, primeiro a que começa antes. A sobra do lote fica livre.
 - A aba **Materiais** mostra, na coluna **Disponível**, quanto está **reservado para esta OF**.
+- Quando falta saldo, a coluna **Disponível** também mostra o que pode cobrir a falta:
+  - **na inspeção**: material que já chegou e espera a decisão da qualidade;
+  - **a caminho**: saldo dos pedidos de compra aprovados, com a primeira chegada prevista e o número do pedido dela (**pelo pedido N**) — é de quem cobrar a entrega.
+  - Fica em vermelho quando a previsão já venceu, quando a chegada é depois do início da OF, quando o que está a caminho não cobre a falta ou quando não há compra a caminho.
+  - Pedido ainda não aprovado ou cancelado não conta.
 - A reserva é consumida quando a própria OF baixa o material e é liberada quando a OF é concluída, encerrada ou cancelada. Se o saldo da peça diminuir por inventário ou estorno, a reserva diminui junto.
 
 ### Iniciar a produção antes de os componentes ficarem prontos

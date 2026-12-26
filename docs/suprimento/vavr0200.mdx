@@ -1,99 +1,203 @@
 ---
 sidebar_position: 1
-title: "VAVR0200 — Fornecedores/Transportadoras"
-description: "Cadastro unificado de fornecedores e transportadoras com 5 abas de informações."
+title: "VAVR0200 — Conferência e Aviso de Recebimento"
+description: "Conferir o que chegou contra o pedido de compra, com fotos e laudo, e já dar entrada no estoque; registrar as divergências e reclamar ao fornecedor com um PDF."
 ---
 
-# VAVR0200 — Fornecedores/Transportadoras
+# VAVR0200 — Conferência e Aviso de Recebimento
 
-> Cadastro unificado de fornecedores e transportadoras com 5 abas que consolidam dados fiscais, comerciais, financeiros, logísticos e de qualidade.
+> **Confere** o que chegou contra o pedido de compra e já dá **entrada no estoque**; avisa o recebimento do **que vai chegar**, agenda a **entrega** e registra as **divergências**. As divergências entram na avaliação do fornecedor ([VAVF0300](/inspecao/vavf0300)).
 
 ## Objetivo
 
-Centralizar o cadastro de fornecedores e transportadoras em uma única tela com 5 abas, eliminando a dispersão de informações por diferentes módulos. A tela abrange: dados cadastrais (razão social, CNPJ, endereço), dados fiscais (inscrição estadual, regime tributário), dados comerciais (condições de pagamento, prazos), dados logísticos (rotas, fretes, transportadoras associadas) e dados de qualidade (certificações, avaliação, histórico de ocorrências). O cadastro unificado garante consistência dos dados de fornecedores em todos os módulos que os referenciam.
+Receber o material conferindo linha a linha o que o pedido pedia contra o que chegou, sem precisar decorar o número do pedido, e registrar o que veio diferente: falta, sobra, avaria, item errado, atraso, preço ou documento.
 
-## Pre-requisitos
+## Pré-requisitos
 
-- [VCTB0102 (Cadastro Centro Custo)](/contabilidade/vctb0102) — Centros de custo para classificação contábil do fornecedor.
-- [Cadastro de Municipios/Estados](/cadastros/vcal0100) — Tabelas auxiliares para endereço.
+- Um pedido de compra aprovado ([VPDC0200](/suprimento/vpdc0200)). O fornecedor vem do pedido.
 
-## Passo a passo
+## Como o sistema sabe que o pedido chegou
 
-1. Acesse a tela VAVR0200 pelo menu Suprimento > Fornecedores/Transportadoras.
-2. Clique em **Novo** para cadastrar um novo fornecedor ou transportadora.
-3. Na aba **Capa**, preencha razão social, nome fantasia, CNPJ/CPF, tipo (Fornecedor, Transportadora ou Ambos) e situação.
-4. Na aba **Fiscal**, informe inscrição estadual, regime tributário, retenções de impostos e dados para emissão de NF-e.
-5. Na aba **Comercial**, configure as condições comerciais: prazo de pagamento padrão, desconto negociado, comprador responsável.
-6. Na aba **Logística**, defina rotas de entrega, transportadoras associadas, fretes padrão e prazos de entrega.
-7. Na aba **Qualidade**, associe parâmetros de avaliação, registre certificações (ISO, etc.) e visualize o histórico de ocorrências e IQF.
-8. Utilize o botão **Pesquisar** para localizar fornecedores por CNPJ, razão social ou código.
-9. O botão **Duplicar** permite criar um novo fornecedor com base em um existente, agilizando cadastros similares.
-10. Clique em **Salvar** para persistir os dados em todas as abas.
+Antes de escolher o pedido, a aba **Conferir chegada** mostra a **fila do recebimento**: os pedidos com sinal de chegada, na ordem em que precisam ser conferidos.
 
-## Campos
+| Sinal | De onde vem |
+|-------|-------------|
+| **Chegou** | A chegada foi registrada no aviso de recebimento (botão **Registrar chegada**, na aba **Avisos e divergências**). Mostra a hora da chegada. |
+| **Nota lançada, falta conferir** | A nota de entrada já lançou o material no estoque e o recebimento ainda não conferiu. |
+| **NF-e emitida pelo fornecedor** | A NF-e do fornecedor foi recebida da SEFAZ ([VFIS0620](/fiscal/vfis0620)) e ainda não foi lançada: o material está a caminho ou acabou de chegar. Mostra o número da NF-e. |
+| **Atrasado** | A data prometida pelo fornecedor (ou, sem ela, a data de entrega da linha do pedido) já passou e ainda falta material. |
+| **Previsto** | Aguardando a data prometida. |
 
-### Aba Capa
+**De onde vêm os avisos de recebimento:**
 
-| Campo | Tipo | Obrigatório | Opções | Descrição |
-|-------|------|-------------|--------|-----------|
-| Código | número | Sim | — | Código único do fornecedor |
-| Razão Social | texto | Sim | — | Razão social completa |
-| Nome Fantasia | texto | Não | — | Nome fantasia comercial |
-| CNPJ/CPF | texto | Sim | — | Cadastro nacional de pessoa jurídica/física |
-| Tipo | select | Sim | Fornecedor / Transportadora / Ambos | Classificação do cadastro |
-| Situação | select | Sim | Ativo / Inativo / Bloqueado | Status do fornecedor |
-| Website | texto | Não | — | Endereço eletrônico do fornecedor |
+- **Pela NF-e do fornecedor (automático):** ao importar o XML da nota na [VFIS0210](/fiscal/vfis0210), ou ao concluir a conciliação dela, o sistema abre sozinho um aviso **Agendado** com os itens e as quantidades da nota que citam o pedido de compra. O aviso aparece com o selo **NF-e** na aba **Avisos e divergências**. Se já existia um aviso manual agendado para o mesmo pedido, a nota completa esse aviso em vez de abrir outro.
+- **Manual:** o comprador ou o recebimento cria o aviso na aba **Avisos e divergências** (por exemplo, quando o fornecedor avisa a entrega por telefone).
 
-### Aba Fiscal
+Nos dois casos basta clicar em **Registrar chegada** quando o caminhão chegar.
 
-| Campo | Tipo | Obrigatório | Opções | Descrição |
-|-------|------|-------------|--------|-----------|
-| Inscrição Estadual | texto | Não | — | IE do fornecedor |
-| Regime Tributário | select | Não | Simples / Lucro Presumido / Lucro Real | Regime tributário |
-| Retenção IR | toggle | Não | — | Indica se ha retenção de IR |
-| Retenção INSS | toggle | Não | — | Indica se ha retenção de INSS |
-| Retenção ISS | toggle | Não | — | Indica se ha retenção de ISS |
+Os contadores no topo mostram quantos pedidos há em cada sinal. A tabela lista os que já têm sinal de chegada: clique em **Conferir** para abrir o pedido.
 
-### Aba Comercial
+:::tip
+O sinal de NF-e depende da busca automática das notas na SEFAZ e de o fornecedor estar cadastrado com o CNPJ que emite a nota.
+:::
 
-| Campo | Tipo | Obrigatório | Opções | Descrição |
-|-------|------|-------------|--------|-----------|
-| Condição de Pagamento | select | Não | Lista de condições | Prazo de pagamento padrão |
-| Desconto Padrão (%) | número | Não | — | Percentual de desconto negociado |
-| Comprador | select | Não | Lista de compradores | Comprador responsável pelo fornecedor |
-| Prazo de Entrega Médio | número | Não | — | Prazo médio de entrega em dias |
+## Conferir a chegada
 
-### Aba Logística
+Aba **Conferir chegada**:
 
-| Campo | Tipo | Obrigatório | Opções | Descrição |
-|-------|------|-------------|--------|-----------|
-| Rota de Entrega | select | Não | Lista de rotas | Rota padrão de entrega |
-| Frete Padrão | select | Não | CIF / FOB | Modalidade de frete |
-| Transportadora Associada | select | Não | Lista de transportadoras | Transportadora vinculada |
+1. Escolha o **pedido de compra** na fila ou na lista. Busque pelo número do pedido ou pelo nome do fornecedor. A lista mostra o sinal de chegada de cada pedido.
+2. O **fornecedor** é preenchido pelo pedido e não pode ser trocado. Se a chegada foi registrada, o **aviso** dessa entrega já vem escolhido e o **esperado** de cada linha é o que o aviso anunciou. Com outro aviso aberto, escolha-o.
+3. A tabela mostra cada linha do pedido — **pedido**, **já recebido**, **saldo** (o que falta chegar), **pela nota** (o que a nota de entrada já lançou no estoque sem conferência) e **data prometida** — e, ao lado, o que você preenche:
 
-### Aba Qualidade
+| Coluna | O que informar |
+|--------|----------------|
+| Esperado agora | O que deveria chegar nesta entrega (vem o saldo mais o que está pela nota; ajuste pela nota fiscal). |
+| Chegou | O que chegou de fato. |
+| Avariado | Quanto do que chegou veio danificado (não entra no estoque). |
+| Item errado | Marque se veio outro material no lugar (nada da linha entra). |
+| Almoxarifado | Onde o material entra. Vem preenchido: o do pedido de compra; se o pedido não tiver, o almoxarifado de recebimento do cadastro do item; se não houver, o almoxarifado de estoque do item. Abaixo do campo aparece de onde ele veio. Pode ser trocado na conferência. |
+| Lote, validade | Como o material entra. |
+| Corrida, certificado, checklist, obs. | Na linha de baixo: rastreabilidade e o checklist da entrega. |
+| Fotos e documentos | Na linha de baixo: escolha **Foto**, **Laudo do fornecedor** ou **Documento** e clique em **Anexar…**. Pode anexar vários. |
 
-| Campo | Tipo | Obrigatório | Opções | Descrição |
-|-------|------|-------------|--------|-----------|
-| Parâmetro Avaliação | select | Não | Lista de parâmetros | Conjunto de critérios de avaliação |
-| Certificações | multi-select | Não | ISO 9001 / ISO 14001 / etc. | Certificações do fornecedor |
-| IQF Atual | número | Não | — | Indice de Qualidade do Fornecedor calculado |
-| Data Última Avaliação | data | Não | — | Data da última avaliação realizada |
-| Histórico de Ocorrencias | tabela | Não | — | Resumo de ocorrências registradas |
+4. **Chegou tudo** preenche "chegou" com o esperado de todas as linhas.
+5. Confira a **prévia** de cada linha: o que entra, o que a nota já tinha lançado e o recebimento confirma, o que sai do estoque e as divergências.
+6. Clique em **Confirmar conferência**.
+
+O que acontece ao confirmar:
+
+- Entra no estoque o que chegou **bom**, até o saldo de cada linha.
+- As divergências são registradas sozinhas, já valendo para o IQF: **falta** (chegou menos que o esperado), **excesso** (acima do que faltava — o excedente volta ao fornecedor), **avaria** e **item errado**.
+- As fotos e documentos ficam guardados com a conferência. O **laudo do fornecedor** fica registrado para o item com aquele fornecedor: aparece na consulta da [VSUP0130](/compras/vsup0130) e pode ser ligado ao lote de inspeção.
+- O aviso escolhido fica **liberado**, com a quantidade recebida.
+
+:::tip Avaria sem foto
+Se uma linha tem avaria ou item errado e nenhuma foto, o sistema avisa antes de gravar: a foto é a prova na reclamação ao fornecedor. Anexe a foto, ou clique de novo em **Confirmar conferência** para seguir sem ela.
+:::
+
+:::note Gravar duas vezes
+Cada conferência é gravada uma vez só. Se a rede cair ou você clicar duas vezes, a tela avisa que a conferência já foi gravada e mostra o pedido atualizado, sem lançar nada em dobro.
+:::
+
+## Nota de entrada antes ou depois da conferência
+
+A nota fiscal do fornecedor pode ser lançada na [VFIS0210](/fiscal/vfis0210) antes ou depois da conferência do recebimento:
+
+| Situação | O que acontece |
+|----------|----------------|
+| **Conferência primeiro, nota depois** | A conferência dá entrada no estoque. A nota não lança de novo o que já entrou. |
+| **Nota primeiro, conferência depois** | A nota dá entrada no estoque e o pedido fica na fila do recebimento com a coluna **pela nota**. A conferência **confirma** o que chegou bom. O que **não chegou bom** (falta, avaria, item errado) **sai do estoque** e vira divergência. |
+| **Nota sem conferência** | O pedido continua na fila do recebimento até alguém conferir. |
+| **Avaria que a nota fatura** | O que o recebimento recusou como avariado e a nota cobrou vai para o **almoxarifado de rejeição**, não para o estoque bom. Não volta para a fila do recebimento e sai pela **devolução de compra**, aberta na própria nota de entrada ([VFIS0210](/fiscal/vfis0210)). A empresa precisa ter um almoxarifado com a localização **Rejeição** ([VLOC0100](/cadastros/vloc0100)); sem ele, o sistema avisa e não aprova a nota nem grava a conferência. |
+| **Cancelar a nota depois da conferência** | Não é permitido: o material já foi conferido. Acerte com uma nota complementar ou de devolução. |
+
+**Regra da empresa:** o administrador pode marcar **Exigir a conferência antes de aprovar a nota**, no topo da aba Conferir chegada. Com a regra ligada, a nota de entrada de um pedido só é aprovada depois que o recebimento conferiu o material. Com a regra desligada (padrão), a nota pode vir antes, e a doca confere depois.
+
+## Reclamar ao fornecedor
+
+Depois de gravar uma conferência com divergências, a tela mostra **Reclamar ao fornecedor**:
+
+1. Escolha **o que exigimos**: troca do material, devolução com crédito, abatimento no título ou ressarcimento do prejuízo.
+2. Informe o **prazo de resposta** em dias úteis (padrão 5).
+3. O **texto da reclamação** é opcional: em branco, o sistema descreve as divergências.
+4. Clique em **Abrir reclamação** e depois em **Gerar PDF para o fornecedor**.
+
+O PDF traz os dados do fornecedor e do pedido, as notas fiscais, a tabela das divergências com o valor reclamado, o que a empresa exige, o prazo, as **fotos** tiradas na conferência e um campo para a resposta e a assinatura do fornecedor. O acompanhamento da reclamação fica na [VATC0320](/assistencia/vatc0320).
+
+## Avisos e divergências
+
+A aba **Avisos e divergências** tem a **agenda de chegada** à esquerda e o aviso aberto à direita.
+
+### A agenda
+
+- No alto, o resumo do dia: quantos avisos **chegam hoje**, quantos estão **atrasados** (a hora agendada passou e a chegada não foi registrada) e quantos **esperam conferência**.
+- Busque pelo número do aviso, pedido, NF, local de descarga ou fornecedor.
+- Filtre pela situação: **Em aberto** (o padrão), **Atrasados**, **Chegou**, **Com divergência**, **Agendado**, **Bloqueado**, **Conferido** ou **Todos**.
+- A lista mostra primeiro o que precisa de alguém: atrasados, depois os que chegaram, os em conferência e os bloqueados.
+- Cada aviso mostra a situação, o selo **atrasado**, o selo **NF-e** (aberto sozinho pela nota do fornecedor) e quantas **divergências** esperam decisão.
+- Quando o caminhão chegar, clique em **Registrar chegada** no aviso agendado. O sistema grava a hora e o pedido sobe para o topo da fila do recebimento.
+
+### O aviso aberto
+
+Clique no aviso para abrir:
+
+- **Andamento:** Agendado → Chegou → Em conferência → Conferido.
+- **Conferir agora** (aviso que chegou ou está em conferência) leva à aba **Conferir chegada**.
+- **Dados da chegada:** pedido, nota, transportadora, local de descarga, agendado para, chegou em e observações.
+- **Passar para** muda a situação, só para as permitidas a partir da atual:
+
+  | Situação atual | Pode passar para |
+  |---|---|
+  | Agendado | Chegou, Bloqueado, Cancelado |
+  | Chegou | Agendado (desfaz a chegada), Em conferência, Bloqueado, Cancelado |
+  | Em conferência | Chegou, Bloqueado |
+  | Bloqueado | Agendado, Chegou, Em conferência, Cancelado |
+  | Conferido / Cancelado | Situação final: não muda mais |
+
+  **Conferido** só pela conferência da chegada, que confere o material e dá a entrada no estoque: não é possível marcar à mão.
+- **Itens esperados × recebidos:** a coluna **Diferença** mostra **ok**, a falta (vermelho) ou a sobra (amarelo).
+- **Divergências:** só as deste aviso. A conferência registra falta, sobra e avaria sozinha; a inspeção registra a reprovação (**Reprovado na inspeção**). Decida cada uma por um botão:
+
+  | Botão | O que significa | Próximo passo |
+  |---|---|---|
+  | **Devolver tudo** / **Devolver parte** | O material volta ao fornecedor | Emitir a NF-e de devolução na VFIS0210 |
+  | **Debitar** | Fica com o material e cobra a diferença | Abrir a reclamação na VATC0320 |
+  | **Aceitar** | Aceita como veio | Conta no IQF se estiver marcado |
+  | **Dispensar** | Não foi culpa do fornecedor | Não conta no IQF |
+
+  A divergência que você já levou a uma reclamação ao fornecedor (VATC0320) aparece como **Em reclamação nº X** e não conta como "a decidir", nem gera aviso automático. Enquanto ela estiver na reclamação, a decisão é tomada lá, e não nesta tela. Se o fornecedor **recusar** a reclamação, aparece o aviso **Reclamação nº X recusada pelo fornecedor: trate a recusa na VATC0320**. Lá você contesta, dá razão ao fornecedor, assume a perda ou cobra a transportadora.
+
+  Quem decide é o **comprador**: os botões aparecem para quem tem a permissão **aprovar** em Suprimentos. Quem só recebe registra a divergência e vê **Aguardando a decisão do comprador**. A divergência **aceita** ou **dispensada** sai da lista de divergências a reclamar da VATC0320, porque você decidiu não cobrar o fornecedor. A divergência que você marcou para **debitar** continua lá, para abrir a reclamação.
+
+- **Registrar divergência à mão:** para o que a conferência não pega sozinha (atraso, preço, documento). Informe o item (opcional), o tipo, a quantidade esperada e a real e se **conta no IQF**.
+
+### Novo aviso
+
+Com NF-e importada, o aviso nasce sozinho. Use **+ Novo aviso** para o que vem sem nota eletrônica ou para reservar horário:
+
+1. Escolha o **pedido de compra**: o fornecedor e os itens esperados vêm do saldo do pedido. Sem pedido, informe o **fornecedor** e inclua os itens à mão.
+2. Complete a data agendada, o local de descarga, a transportadora (em branco, vale a do pedido), o número da NF e as observações.
+3. Clique em **Criar aviso de recebimento**.
+
+### Avisos automáticos
+
+Quem a empresa assinar na configuração de notificações recebe:
+
+| Aviso | Quando | Para quem (sugerido) |
+|---|---|---|
+| **Pedido de compra atrasado** | A entrega prevista passou e ainda há saldo a receber | Compras e produção |
+| **Divergência no recebimento** | Há divergência esperando decisão | Compras |
+| **Inspeção de recebimento pendente** | O lote de inspeção está aberto há mais de 24 h (ajustável) | Qualidade e produção |
+| **Lote bloqueado ou reprovado** | O lote foi reprovado e o tratamento ainda não foi decidido | Qualidade e compras |
+
+Cada aviso diz quais ordens de fabricação esperam o material. Ele chega uma vez só e se encerra sozinho quando o motivo some (pedido recebido ou com nova data, divergência decidida, lote decidido).
+
+## Divergências e a avaliação do fornecedor
+
+Com **Afeta IQF** marcado, a divergência entra na avaliação do fornecedor e zera o critério correspondente:
+
+| Tipo de divergência | Critério do IQF |
+|---------------------|-----------------|
+| Falta, excesso, item errado | Quantidade |
+| Avaria | Qualidade |
+| Atraso | Prazo |
+| Preço | Preço |
+| Documento | Documentação |
+| Outra | Não pontua |
+
+- A divergência com resolução **dispensada** sai do IQF.
+- A divergência que afeta o IQF precisa de fornecedor: ela usa o do aviso ou o do pedido.
 
 ## Observações importantes
 
-- O tipo **Ambos** e útil para empresas que atuam simultaneamente como fornecedoras de materiais e transportadoras, evitando duplicidade de cadastro.
-- A aba **Qualidade** consolida dados calculados automaticamente pelo sistema, como o IQF (Indice de Qualidade do Fornecedor).
-- Fornecedores **Bloqueados** não podem ser selecionados em novos pedidos de compra, mas continuam visíveis para consulta histórica.
-- O botão **Duplicar** cópia os dados de todas as abas, exceto CNPJ e Inscrição Estadual, que devem ser preenchidos manualmente.
-- A alteração de dados fiscais de um fornecedor **não retroage** — documentos fiscais já emitidos mantém os dados originais do fornecedor no momento da emissão.
-- E possível associar **múltiplas transportadoras** a um mesmo fornecedor quando ele trabalha com diferentes rotas ou modalidades de frete.
+- O aviso fica na empresa em que você está logado.
+- Se o fornecedor tem **janela de recebimento** (aba Compras da [VSUP0500](/compras/vsup0500)), o aviso agendado antes do início, depois do fim, ou com a descarga terminando depois do fim, é gravado com um **aviso** na tela — o recebimento pode combinar outro horário com o fornecedor.
+- O **aviso** sozinho não dá entrada no estoque: a entrada é feita na **Conferir chegada**, na nota de entrada ou no recebimento do pedido de compra — sempre conferindo o bloqueio de **recebimento** do fornecedor.
 
 ## Telas relacionadas
 
-- [VAVF0204 (Envio IQF Fornecedores)](/inspecao/vavf0204): Envio e visualização do IQF dos fornecedores.
-- [VCON0200 (Contratos Fornecedores)](/suprimento/vcon0200): Contratos associados ao fornecedor.
-- [VPDC0200 (Pedido de Compra)](/suprimento/vpdc0200): Pedidos de compra emitidos para o fornecedor.
-- [VSUP0130 (Fornecedor Preferencial por Item)](/compras/vsup0130): Análise de itens fornecidos por cada fornecedor.
-- [VCTB0102 (Cadastro Centro Custo)](/contabilidade/vctb0102): Centros de custo associados.
+- **[VPDC0200 (Pedido de Compra)](/suprimento/vpdc0200):** o pedido que o aviso espera.
+- **[VFIS0210 (NF-e de Entrada)](/fiscal/vfis0210):** a nota que chega com o material.
+- **[VAVF0300 (Avaliação de Fornecedores)](/inspecao/vavf0300):** onde as divergências pesam.
+- **[VATC0320 (Reclamações ao Fornecedor)](/assistencia/vatc0320):** o acompanhamento da reclamação aberta no recebimento.
+- **[VSUP0130 (Fornecedor do Item)](/compras/vsup0130):** a consulta dos laudos do fornecedor.

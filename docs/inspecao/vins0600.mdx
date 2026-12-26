@@ -1,0 +1,44 @@
+---
+sidebar_position: 15
+title: "VINS0600 — Metrologia"
+description: "Instrumentos de medição, calibrações pelo erro máximo admissível e onde o cadastro é usado na inspeção."
+---
+
+# VINS0600 — Metrologia
+
+> Os instrumentos de medição, as calibrações e o bloqueio de medição com instrumento inválido.
+
+## Objetivo
+
+Garantir que toda medida da inspeção foi feita com um instrumento calibrado e adequado. Quando uma calibração reprova, a tela mostra quais lotes foram medidos com o instrumento para que sejam reavaliados.
+
+## Passo a passo
+
+1. **Cadastre o instrumento:** código, descrição, **grupo** (por exemplo, PAQUÍMETRO), faixa, resolução, **EMA** (erro máximo admissível) e frequência de calibração.
+2. **Registre a calibração:** data, executor, laboratório, certificado, erro e incerteza.
+   - Na calibração externa, o certificado é obrigatório e o laboratório é escolhido no cadastro de fornecedores ([VSUP0500](/compras/vsup0500)). Ele precisa estar ativo e liberado para compras.
+   - Com erro e EMA informados, o sistema decide: a calibração é aprovada quando o erro somado à incerteza não passa do EMA.
+   - **Aprovada:** marca a próxima calibração e desbloqueia o instrumento.
+   - **Reprovada:** bloqueia o instrumento e mostra o **impacto**, os lotes medidos com ele desde a última calibração aprovada.
+3. **Consulte os lotes medidos:** informe a data inicial, ou deixe vazio para ver desde o início, e clique em **Consultar lotes**.
+4. **Baixe** o instrumento que saiu de uso.
+
+## Onde o cadastro é usado
+
+| Onde | Como |
+|------|------|
+| **Roteiro de inspeção** ([VINS0200](/inspecao/vins0200)) | Cada característica medida diz o **grupo** de instrumento que a mede. |
+| **Resultados do lote** ([VINS0300](/inspecao/vins0300)) | Ao registrar a medida, o inspetor escolhe o instrumento. O sistema recusa instrumento bloqueado, com calibração vencida ou de outro grupo. A exigência só vale quando a empresa já cadastrou instrumentos daquele grupo. |
+| **Calibração reprovada** | O impacto usa as medidas registradas para listar os lotes que precisam ser reavaliados. |
+| **Laboratório** | A calibração externa usa o fornecedor cadastrado. |
+
+## Observações importantes
+
+- O instrumento é da empresa em que você está logado.
+- Instrumento baixado não aparece mais para medir, mas continua no histórico dos lotes medidos com ele.
+
+## Telas relacionadas
+
+- **[VINS0300 (Lotes de Inspeção)](/inspecao/vins0300):** onde as medidas são registradas.
+- **[VINS0200 (Roteiro de Inspeção)](/inspecao/vins0200):** onde o grupo de instrumento é indicado.
+- **[VSUP0500 (Cadastro de Fornecedores)](/compras/vsup0500):** o laboratório de calibração.

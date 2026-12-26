@@ -14,7 +14,7 @@ Permitir a emissão, edição e acompanhamento de pedidos de compra junto aos fo
 
 ## Pre-requisitos
 
-- [VAVR0200 (Fornecedores/Transportadoras)](/suprimento/vavr0200) — Fornecedor deve estar cadastrado e ativo.
+- [VSUP0500 (Cadastro de Fornecedor)](/compras/vsup0500) — Fornecedor deve estar cadastrado e ativo.
 - [VENT0200 (Cadastro de Itens)](/engenharia/vent0200) — Itens a serem comprados devem estar cadastrados.
 - [VCON0200 (Contratos Fornecedores)](/suprimento/vcon0200) — Opcional: contrato de fornecimento que respalda o pedido.
 - [VCTB0102 (Cadastro Centro Custo)](/contabilidade/vctb0102) — Centros de custo para rateio.
@@ -24,9 +24,9 @@ Permitir a emissão, edição e acompanhamento de pedidos de compra junto aos fo
 1. Acesse a tela VPDC0200 pelo menu Suprimento > Pedido de Compra.
 2. Clique em **Novo** para criar um novo pedido.
 3. Na aba **Cabeçalho**, selecione o fornecedor, a condição de pagamento, o tipo de frete e a data de entrega desejada.
-4. Opcionalmente, vincule o pedido a um **Contrato de Fornecimento** para controle de saldo contratual.
+4. Opcionalmente, aponte a linha para um **Contrato de fornecimento** do fornecedor do pedido — só aparecem os contratos ativos dele.
 5. Na aba **Itens**, inclua os produtos ou serviços a serem comprados: código do item, quantidade, preço unitário.
-6. Para cada item, o sistema exibe o **preço do contrato** (se vinculado) como sugestao, que pode ser ajustado conforme negociação.
+6. Na linha com contrato e sem preço informado, vale o **preço do contrato**; o preço digitado prevalece.
 7. Na aba **Rateio**, distribua o valor total do pedido entre os centros de custo ou projetos que absorverao o gasto.
 8. Na aba **Anexos**, faca upload de documentos de suporte: cotações, especificações técnicas, aprovações.
 9. Submeta o pedido para **Aprovação**, se a política da empresa exigir, utilizando o fluxo configurado.
@@ -81,20 +81,51 @@ Lista as compras que o planejamento sugeriu e ainda não viraram pedido.
 - A coluna **Fornecedor sugerido** mostra o fornecedor escolhido pelo planejamento (preferencial, ranking ou cota da [VSUP0130](/compras/vsup0130)). **Sem fornecedor** indica que o item não tinha fornecedor vigente quando a sugestão foi calculada.
 - Em **Aprovar**, o fornecedor sugerido já vem preenchido. Você pode trocar, mas só é aceito um fornecedor vigente do item na VSUP0130.
 - O **Preço unitário** pode ficar em branco: o sistema usa o preço vigente da tabela de preço de compra do fornecedor ([VSUP0120](/compras/vsup0120)). Com mais de uma tabela vigente, vale a do fornecedor antes da geral e, entre elas, a de maior quantidade mínima que o pedido alcança — a quantidade mínima é conferida na unidade da própria tabela (uma tabela "a partir de 10 UN" não vale para 5 chapas, ainda que sejam 423 kg). Se o item não tem preço para esse fornecedor, a aprovação é recusada com o motivo — informe o preço ou cadastre-o na tabela.
-- Clique em **Gerar pedido**. O pedido sai na **unidade de compra** do item (a do fornecedor na VSUP0130 ou, sem ela, a do cadastro do item), convertida da necessidade e arredondada para cima nas casas da unidade: 376,79 kg de chapa, comprada em UN de 84,78 kg, viram 5 chapas. O preço digitado vale por essa unidade; o da tabela é convertido para ela.
+- Clique em **Gerar pedido** uma vez: um segundo clique na mesma sugestão é recusado ("acabou de virar pedido de compra em outro lançamento").
+- O pedido sai na **unidade de compra** do item (a do fornecedor na VSUP0130 ou, sem ela, a do cadastro do item), convertida da necessidade e arredondada para cima nas casas da unidade: 376,79 kg de chapa, comprada em UN de 84,78 kg, viram 5 chapas. O preço digitado vale por essa unidade; o da tabela é convertido para ela.
+
+### Aba Notas e recebimentos: acompanhamento do pedido
+
+Além das notas de entrada de cada linha, a aba mostra tudo o que aconteceu com o pedido depois do envio, sem você sair dele:
+
+- **Resumo:** quando chegou (ou se a chegada está só agendada), quantas divergências há e quantas ainda esperam decisão, os lotes em inspeção e quanto das reclamações ao fornecedor já foi recuperado.
+- **Chegada:** os avisos de recebimento do pedido — aberto pela NF-e do fornecedor ou à mão —, o local de descarga e a hora em que chegou. **Abrir VAVR0200** leva ao recebimento.
+- **Divergências:** a linha, o item, o tipo (falta, sobra, avaria, reprovado na inspeção…), a quantidade esperada e a real, se conta no IQF e a decisão. A que foi levada a uma reclamação mostra **em reclamação nº X**.
+- **Inspeção:** cada lote, a situação, a decisão (aceito, aceito com restrição, rejeitado, parcial), o que foi aceito e o que foi rejeitado e o tratamento (devolver, sucatear…). **Abrir VINS0300** leva à inspeção.
+- **Reclamações ao fornecedor:** número, situação, motivo, valor reclamado e recuperado, forma e prazo. **Abrir VATC0320** leva às reclamações.
+
+## Aprovação e a classe do fornecedor
+
+A aprovação passa pela **alçada do comprador**. Acima da alçada, o pedido fica bloqueado até a autorização superior; acima do teto absoluto, nem a autorização libera. **Autorizar alçada** é do administrador ou de quem tem a permissão de **autorizar em Suprimentos** no perfil de acesso (o gerente de compras, por exemplo). Para os demais, o botão fica desabilitado.
+
+Também conta a **classe do fornecedor no IQF** ([VAVF0300](/inspecao/vavf0300)), que aparece embaixo do fornecedor na capa:
+
+| Classe | Na aprovação |
+|--------|--------------|
+| **A** | Aprova normalmente. |
+| **B** | Aprova com um aviso para acompanhar a entrega. |
+| **C** (restrito) | O pedido fica bloqueado até a autorização superior. |
+| **D** (reprovado) | Pede a autorização superior. Se a empresa ligou o bloqueio da classe D, o pedido é recusado até uma homologação com justificativa na VAVF0300 liberar o fornecedor. |
+
+Fornecedor **em avaliação**, ainda sem o mínimo de recebimentos, não tem classe e aprova normalmente.
+
+Editar um pedido sem trocar o fornecedor não esbarra no bloqueio da classe D. Trocar para um fornecedor D bloqueado é recusado.
 
 ## Observações importantes
 
 - O **Rateio** entre centros de custo e obrigatório para pedidos que serão aprovados contabilmente. A soma dos percentuais de rateio deve ser 100%.
-- O pedido vinculado a um **contrato** atualiza automaticamente o saldo contratual, reduzindo a quantidade e valor disponíveis.
-- O campo **Preço Unitário** e de livre digitação, mas quando o pedido e vinculado a um contrato, o sistema sugere o preço contratual e alerta se o valor informado for divergente.
+- A linha com **contrato** só é aceita se o contrato estiver ativo e dentro da vigência, for do fornecedor do pedido e tiver o item (e a máscara) na mesma unidade. Ao **aprovar** o pedido, a quantidade passa a contar como **em pedidos** no contrato ([VCON0200](/suprimento/vcon0200)); se passar do saldo, a aprovação é recusada informando o saldo. A parte cancelada volta ao saldo.
+- **Cancelar o pedido** devolve à solicitação de origem ([VSUP0300](/compras/vsup0300)) o que ele ia comprar; a linha tirada do pedido antes da aprovação também devolve. **Eliminar o saldo** de uma linha aprovada (com motivo) não devolve: a compra foi encerrada. Um segundo clique em **Cancelar** é recusado ("o pedido já foi cancelado") e não devolve de novo. Quem estava com o pedido aberto e tenta alterar uma linha depois do cancelamento recebe "o pedido foi cancelado: atualize a tela".
+- Ao ligar uma linha digitada à mão a uma linha da solicitação ([VSUP0300](/compras/vsup0300)), o pedido leva o saldo dela: se a solicitação já foi comprada por outro pedido, a linha é recusada. Mudar a quantidade da linha acompanha a solicitação; aumentar além do saldo é recusado (aumente a solicitação ou compre a diferença em outra linha). A linha só se liga à solicitação do **mesmo item** e na **mesma unidade** dela: outro item ou outra unidade (caixa contra peça, por exemplo) é recusado.
+- Pedido com linha de contrato não troca de fornecedor: tire o contrato das linhas antes.
+- O campo **Preço Unitário** é de livre digitação; em branco, na linha com contrato, vale o preço contratado.
 - Pedidos com status **Enviado** podem ser alterados apenas com a criação de uma **revisão**, mantendo o histórico de versões.
 - O **recebimento parcial** atualiza o status do pedido e as quantidades pendentes automaticamente.
 - A aba **Anexos** e importante para armazenar evidências do processo de compra (três cotações, aprovação do gestor), especialmente em processos auditáveis.
 
 ## Telas relacionadas
 
-- [VAVR0200 (Fornecedores/Transportadoras)](/suprimento/vavr0200): Fornecedores para os quais os pedidos são emitidos.
+- [VAVR0200 (Aviso de Recebimento)](/suprimento/vavr0200): agenda a chegada do pedido e registra as divergências.
 - [VCON0200 (Contratos Fornecedores)](/suprimento/vcon0200): Contratos que respaldam os pedidos de compra.
 - [VSUP0130 (Fornecedor Preferencial por Item)](/compras/vsup0130): Análise de itens adquiridos por fornecedor.
 - [VENT0200 (Cadastro de Itens)](/engenharia/vent0200): Itens incluídos nos pedidos de compra.

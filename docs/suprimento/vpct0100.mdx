@@ -34,6 +34,8 @@ Parametrizar o quanto de desvio o pedido de compra aceita e como reagir quando e
 ## Observações importantes
 
 - **Bloquear** impede a operação fora da faixa; **Avisar** apenas alerta.
+- **Criar, atualizar e excluir** uma tolerância é de quem tem a **permissão de aprovar em Suprimentos**: a regra é o controle que segura a nota acima do pedido. **Avaliar** é livre.
+- Na nota de entrada, a regra vale para o que passou do pedido: **preço acima** do preço do pedido e **quantidade acima** do saldo ainda a faturar. Nota mais barata ou entrega parcial não é bloqueada.
 - Uma regra específica por fornecedor deve prevalecer sobre a configuração geral aplicável; simule o fornecedor correto antes de ativar.
 - Percentual e valor fixo representam medidas diferentes. Confirme a unidade da faixa para evitar bloqueios indevidos.
 

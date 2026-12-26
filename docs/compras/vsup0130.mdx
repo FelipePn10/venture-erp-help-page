@@ -20,8 +20,8 @@ Manter a lista de fornecedores de cada item, com a ordem de preferência e as co
 ## Passo a passo
 
 1. Escolha o **Item**. A lista de fornecedores carrega sozinha (use **Carregar** para atualizar).
-2. Em **Fornecedor**, escolha o fornecedor e informe o **Ranking** (1 = primeira opção). Marque **Fornecedor preferencial** para o fornecedor principal.
-3. Preencha, se houver, a **Política de compra deste fornecedor**: prazo de entrega, quantidade mínima, múltiplo de compra e cota.
+2. Em **Fornecedor**, escolha o fornecedor e, se o vínculo vale só para uma máscara do item, escolha a **Máscara** na lista. Informe o **Ranking** (1 = primeira opção; um vínculo novo entra no fim da fila). Marcar **Fornecedor preferencial** põe o ranking em 1 — só um fornecedor do item fica com 1.
+3. Preencha, se houver, **Como o planejamento compra deste fornecedor**: prazo de entrega, quantidade mínima, múltiplo e parte das compras. O quadro **Na prática** resume em uma frase o que o planejamento vai fazer.
 4. Se o fornecimento tiver data para começar ou terminar, preencha a **Vigência**.
 5. Clique em **Salvar vínculo**. Para outro fornecedor, use **+ Novo vínculo**: num vínculo já salvo o fornecedor não pode ser trocado.
 
@@ -31,12 +31,16 @@ Manter a lista de fornecedores de cada item, com a ordem de preferência e as co
 |-------|--------|
 | Ranking | Ordem de preferência; 1 é a primeira opção |
 | Fornecedor preferencial | Fornecedor escolhido primeiro pelo planejamento |
-| Prazo de entrega (dias) | Prazo deste fornecedor. Em branco, vale o prazo de compra do item |
-| Quantidade mínima | Menor quantidade que o fornecedor aceita, na unidade de estoque do item |
-| Múltiplo de compra | A sugestão é arredondada para cima até um múltiplo deste valor |
-| Cota da compra (%) | Parte das compras do item que deve ir para este fornecedor. A soma das cotas do item não passa de 100%, contando os bloqueados |
+| Prazo de entrega (dias úteis) | Quanto o fornecedor leva para entregar. Com 10, o planejamento sugere o pedido 10 dias úteis (calendário industrial) antes da necessidade. Em branco, vale o prazo de compra do item |
+| Quantidade mínima por pedido | Menor pedido que o fornecedor aceita, na unidade de estoque do item. Com 100, uma falta de 30 vira sugestão de 100 |
+| Vende em múltiplos de | Caixa, rolo ou fardo fechado. Com 25, uma necessidade de 110 vira 125 |
+| Parte das compras (%) | Para dividir o item entre fornecedores (ex.: 70 aqui e 30 no outro). A soma do item não passa de 100%, contando os bloqueados; abaixo de 100, reparte na proporção. Em branco, segue o ranking |
 | Válido de / Válido até | Período em que o fornecedor pode ser usado. Em branco, sem limite |
 | Código e descrição no fornecedor | Somente leitura: preenchidos pela entrada de nota fiscal quando a nota é ligada ao item |
+
+:::info Só para o planejamento
+Esses quatro campos são opcionais e valem para a sugestão de compra do planejamento (MRP). O pedido de compra digitado à mão não muda.
+:::
 
 ## Situação do fornecedor
 
@@ -56,6 +60,20 @@ Só fornecedores **vigentes** contam como fonte do item. Um fornecedor com o sel
 - A quantidade sugerida respeita a quantidade mínima e o múltiplo do fornecedor escolhido.
 - Ao aprovar a sugestão de compra, o fornecedor escolhido já vem preenchido.
 
+## Consultar por fornecedor
+
+Em **Consultar por**, escolha **Fornecedor** e depois o fornecedor na barra. A tela lista os itens que ele fornece hoje (vínculos ativos e não vencidos), com máscara, situação, ranking, cota, prazo e código no fornecedor, e mostra o IQF dele no topo. Clique no item para abrir o vínculo e mudar o ranking, a cota ou o bloqueio.
+
+## Desempenho do fornecedor (IQF)
+
+Cada fornecedor da lista traz a etiqueta do **IQF** e a classe calculadas na [VAVF0300](/inspecao/vavf0300):
+- A aparece em verde, B em amarelo, C em vermelho e D em vinho;
+- **em avaliação** aparece enquanto o fornecedor não tem o mínimo de recebimentos.
+
+- Sem nenhum fornecedor aberto, o **Comparativo dos fornecedores do item** põe lado a lado situação, ranking, cota, prazo de entrega, pontualidade, qualidade e IQF. Use-o para decidir o ranking e a cota.
+- Ao abrir um vínculo, o quadro **Desempenho do fornecedor** mostra cada critério. Se o fornecedor preferencial estiver na classe C ou D, a tela avisa para reavaliá-lo.
+- O IQF é do fornecedor, calculado sobre todos os itens dele, não só sobre este item.
+
 ## Bloquear e desbloquear
 
 Use **Bloquear** para suspender um fornecedor deste item (por exemplo, atraso recorrente ou problema de qualidade) sem perder o cadastro. O sistema pede o motivo. Enquanto bloqueado, o fornecedor não é sugerido e não pode entrar em pedido de compra nem em remessa ao terceiro deste item.
@@ -64,7 +82,35 @@ Use **Bloquear** para suspender um fornecedor deste item (por exemplo, atraso re
 
 ## Identificação na nota do fornecedor
 
-Quando uma nota de entrada é ligada a este item, o sistema guarda o código e a descrição que o fornecedor usa. As próximas notas desse fornecedor já chegam com o item certo. Se a ligação foi feita errada, use **Limpar**: a próxima nota com esse código volta a pedir a escolha do item.
+Os três campos dizem como o item aparece na nota do fornecedor:
+
+| Campo | Para que serve |
+|-------|----------------|
+| **Código no fornecedor** | O código impresso na nota dele. Ao importar a nota eletrônica, é por ele que o item da nota é reconhecido. |
+| **Descrição no fornecedor** | O nome que ele dá ao item. Ajuda quem confere a nota e o recebimento. |
+| **Identificação na nota do fornecedor** (unidade e fator) | Converte a quantidade da nota para a nossa unidade. |
+
+O sistema também aprende sozinho:
+
+- quando uma nota de entrada é ligada a este item, ele guarda o código e a descrição que o fornecedor usa, e as próximas notas desse fornecedor já chegam com o item certo;
+- quando o item da nota é reconhecido pela linha do pedido de compra e o vínculo ainda não tem o código do fornecedor, o código e a descrição da nota passam a valer no vínculo;
+- se o código já pertence a outro item nosso, o sistema apenas deixa de aprender: a nota não é recusada por isso.
+
+Se a ligação foi feita errada, use **Limpar**: a próxima nota com esse código volta a pedir a escolha do item.
+
+## Laudos de qualidade do fornecedor
+
+Ao abrir um fornecedor do item, o quadro **Laudos de qualidade do fornecedor** mostra, **só para consulta**, os laudos que esse fornecedor mandou para o item:
+
+| Coluna | O que mostra |
+|--------|--------------|
+| Data | Quando o laudo foi registrado. |
+| Origem | **Conferência do recebimento** (anexado na [VAVR0200](/suprimento/vavr0200)), **Inspeção do lote** (juntado no lote de inspeção) ou **Cadastro (antigo)**. |
+| Pedido e lote | De qual pedido de compra e lote o laudo veio. |
+| Situação | Pendente, aprovado, rejeitado ou expirado. |
+| Arquivo | Clique para baixar. |
+
+Esta tela não registra laudo: ele nasce quando o material chega, na conferência da chegada ou na inspeção.
 
 ## Observações importantes
 
@@ -79,3 +125,5 @@ Quando uma nota de entrada é ligada a este item, o sistema guarda o código e a
 - **[VPDC0200 (Pedido de Compra)](/suprimento/vpdc0200):** nas sugestões do MRP, mostra o fornecedor sugerido e já o preenche na aprovação.
 - **[VSUP0300 (Solicitação)](/compras/vsup0300):** mostra **Sem fornecedor** nas linhas cujo item não tem fornecedor vigente; ao gerar pedidos, usa o fornecedor preferencial.
 - **[VITM0100 (Item & Prontidão)](/pcp/vitm0100):** exige fornecedor preferencial para itens comprados.
+- **[VAVF0300 (Avaliação de Fornecedores)](/inspecao/vavf0300):** onde o IQF é calculado.
+- **[VAVR0200 (Conferência e Aviso de Recebimento)](/suprimento/vavr0200):** onde o laudo que veio com o material é anexado.

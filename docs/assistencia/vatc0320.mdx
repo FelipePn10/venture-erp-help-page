@@ -1,0 +1,118 @@
+---
+sidebar_position: 7
+title: "VATC0320 — Reclamações ao Fornecedor"
+description: "Reclamar ao fornecedor a avaria, falta ou item errado da entrega e a falha em garantia: fotos, PDF para enviar, prazo de resposta, aceite ou recusa e ressarcimento."
+---
+
+# VATC0320 — Reclamações ao Fornecedor
+
+> Um lugar só para **cobrar o fornecedor**, venha a falha de onde vier: a **entrega** que chegou com avaria, falta ou item errado, ou o **componente em garantia** que falhou no cliente. Junta as fotos, gera o **PDF** para enviar, controla o **prazo de resposta** e registra o **ressarcimento**.
+
+## Objetivo
+
+Transformar o problema apurado em uma reclamação formal ao fornecedor, com prova e prazo, e acompanhar até ele aceitar ou recusar e a empresa ser ressarcida.
+
+## De onde vem a reclamação
+
+| Origem | Como nasce |
+|--------|-----------|
+| **Recebimento** | Das divergências da conferência da chegada ([VAVR0200](/suprimento/vavr0200)): na própria conferência ou nesta tela. |
+| **Garantia (OS)** | Da OS concluída com falha de componente comprado (VATC0300). Só a OS **concluída** (ou faturada) gera reclamação, e cada OS entra em uma reclamação só (a recusada pelo fornecedor pode ser cobrada de novo). |
+| **Inspeção** | Do lote de inspeção de recebimento (VINS0300) com peças **rejeitadas ou sucateadas**: a reprovação aparece em **Divergências a reclamar** com o tipo **Reprovado na inspeção**. |
+
+## A tela
+
+No topo ficam os indicadores. Os que se pode clicar filtram a lista.
+
+| Indicador | O que mostra |
+|-----------|--------------|
+| **Em aberto** | Reclamações abertas ou aceitas, com o valor reclamado. |
+| **Prazo vencido** | Reclamações sem resposta do fornecedor dentro do prazo. |
+| **Falta enviar** | Reclamações abertas que ainda não foram enviadas ao fornecedor. |
+| **Recuperado** | O valor já ressarcido. |
+| **Divergências a reclamar** | As divergências do recebimento que ainda não estão em nenhuma reclamação, com o valor. As que o comprador aceitou ou dispensou na VAVR0200 não entram. |
+
+Abaixo há duas abas: **Reclamações** e **Divergências a reclamar**.
+
+## Reclamar divergências da entrega
+
+Na aba **Divergências a reclamar**, as divergências aparecem agrupadas por pedido, com o fornecedor, a quantidade de divergências e o valor de cada pedido.
+
+1. Clique em **Reclamar este pedido** para marcar todas as divergências do pedido, ou marque só algumas. Uma reclamação cobre **um pedido**: depois da primeira marcada, os outros pedidos ficam bloqueados. **Limpar a seleção** desfaz.
+2. Escolha **o que exigimos**: troca do material, devolução com crédito, abatimento no título ou ressarcimento do prejuízo.
+3. Informe o **prazo** de resposta em dias úteis (padrão 5; até 60) e, se quiser, o texto da reclamação. Em branco, o sistema descreve as divergências.
+4. No quadro **Nova reclamação**, à direita, clique em **Abrir reclamação**. A tela volta para a aba **Reclamações** com a reclamação aberta.
+
+O valor reclamado é a quantidade com problema vezes o preço do pedido. **Excesso** entra na reclamação sem valor: o material volta ao fornecedor.
+
+:::note
+Cada divergência entra em uma reclamação só.
+:::
+
+## Acompanhar a reclamação
+
+Na aba **Reclamações**, a lista fica à esquerda e a reclamação escolhida à direita.
+
+1. Filtre por **situação**, **origem**, **fornecedor** ou marque **Só com prazo vencido**, e clique em **Consultar**. A busca acima da lista procura pelo número, pelo fornecedor ou pelo pedido. Cada linha avisa quando o prazo venceu ou quando a reclamação ainda **não foi enviada**.
+2. Clique na reclamação para abri-la. O **andamento** mostra as etapas (aberta, enviada ao fornecedor, aceita, recuperada ou recusada) com as datas. Abaixo ficam a origem, o que a empresa exige, os valores, o prazo e as divergências com quantidade, preço e valor.
+3. **Provas:** as fotos tiradas na conferência entram sozinhas. Para juntar outra foto ou documento, escolha o arquivo, escreva a legenda e clique em **Juntar**. **Tirar** remove só as provas juntadas nesta tela.
+4. **Gerar PDF para o fornecedor** baixa o documento para enviar: dados do fornecedor e do pedido, notas fiscais, divergências, o que a empresa exige, prazo, as fotos e o campo para a resposta e a assinatura do fornecedor.
+5. **Marcar como enviada** registra a data do envio.
+
+## Resposta do fornecedor
+
+| Botão | Quando usar |
+|-------|-------------|
+| **Fornecedor aceitou** | O fornecedor concordou; o ressarcimento ainda vai acontecer. |
+| **Registrar ressarcimento** | Informe a forma (nota de crédito, débito em título, reposição da peça, desconto em compra), o valor, o documento e a data. |
+| **Registrar a troca** | Com a forma **Reposição da peça**, o valor pode ficar em zero: o fornecedor repõe o material, que é recebido pelo pedido na conferência da chegada. |
+| **Fornecedor recusou** | Exige a resposta do fornecedor preenchida. |
+
+**O ressarcimento no financeiro:**
+
+| Forma | O que o sistema faz |
+|-------|---------------------|
+| **Nota de crédito** ou **Débito em título** | Abate o valor do título a pagar em aberto do pedido da reclamação. Se o título já foi pago (ou o valor passa do saldo), o que sobra vira um **crédito a receber do fornecedor** no contas a receber. |
+| **Desconto em compra** | Não mexe no financeiro: negocie o desconto no próximo pedido. |
+| **Reposição da peça** | Não mexe no financeiro: o material repõe o prejuízo. |
+| **Devolução de compra** | Não é escolhida aqui: a **nota de devolução** do material avariado ou reprovado deste pedido quita a reclamação sozinha, com o abatimento que a própria devolução faz no título. |
+
+**O fornecedor ressarce uma vez só.** A devolução de compra e o ressarcimento em dinheiro não somam para o mesmo material:
+
+- devolvido o material que a reclamação cobra, a reclamação fica **recuperada** pela forma **Devolução de compra**, sem novo abatimento;
+- devolvida só uma parte, o débito ou a nota de crédito vão até o valor que a devolução **não cobriu** — a tela mostra quanto falta;
+- se a reclamação já foi ressarcida em dinheiro e o material é devolvido depois, a devolução **não abate o título de novo**;
+- cancelar a devolução reabre a reclamação que ela tinha quitado. A devolução que um ressarcimento em dinheiro já levou em conta não pode ser cancelada.
+
+Depois de registrado, o quadro **No financeiro** mostra o título abatido (ou o crédito criado) e a devolução de compra que cobriu o material, com o documento, o vencimento e o valor. Uma nota fiscal cujo título foi abatido por reclamação não pode mais ser cancelada: acerte com uma nota de devolução.
+
+Reclamação recuperada fica encerrada e não muda mais.
+
+## Tratar a recusa
+
+A recusa do fornecedor não encerra o assunto: ele pode ter razão, ou não. A reclamação recusada aparece com **tratar a recusa** na lista e conta no indicador **Recusas a tratar**. Abra a reclamação e escolha um caminho no quadro **Tratar a recusa**. A justificativa é sempre obrigatória.
+
+| Caminho | Quando usar | O que acontece |
+|---------|-------------|----------------|
+| **Contestar** | O fornecedor está errado. | A reclamação volta para **reclamada** com um novo prazo de resposta, de até 60 dias. A contestação entra no PDF, na parte *Contestação da sua resposta*. Junte provas novas e reenvie o PDF. São no máximo **duas** contestações; depois disso, escolha outro caminho. |
+| **O fornecedor tem razão** | O erro foi nosso. | Informe a causa: conferência, transporte, pedido, cadastro ou outra. As divergências são dispensadas e **saem do IQF** do fornecedor. A causa fica registrada para corrigir o processo. |
+| **Assumir a perda** | Não compensa insistir. | A empresa fica com o prejuízo. As divergências continuam pesando no IQF do fornecedor. |
+| **Cobrar da transportadora** | A avaria ou a falta aconteceu no frete. Só vale para reclamação do recebimento em que **todas** as divergências são avaria ou falta: item errado, excesso, preço, documento e qualidade são do fornecedor, e a opção não aparece. Também não vale quando quem transportou foi o próprio fornecedor (frota própria); nesse caso, conteste. | Escolha a transportadora; quando o aviso de recebimento informou qual foi, ela já vem marcada. O sistema abre uma **nova reclamação contra a transportadora**, com o valor do prejuízo, prazo de 5 dias úteis e exigência de ressarcimento. As divergências saem do IQF do fornecedor. Como a transportadora não tem pedido de compra, o ressarcimento vira um **crédito a receber** dela. |
+
+Tratar a recusa pede a permissão **aprovar** em Assistência, a mesma de quem decide o dinheiro da reclamação. Quem só tem incluir/alterar abre a reclamação, junta provas e registra a resposta do fornecedor.
+
+Cada decisão fica no quadro **Tratamento da recusa**, com a data, a decisão, a justificativa e o que o fornecedor tinha respondido. As duas reclamações apontam uma para a outra: a do fornecedor tem o botão **Abrir a reclamação da transportadora**, e a da transportadora mostra de qual reclamação ela veio.
+
+Tratada a recusa, a reclamação fica encerrada e a lista mostra o desfecho: *O fornecedor tinha razão*, *Perda assumida pela empresa* ou *Cobrada da transportadora*.
+
+## Observações importantes
+
+- A reclamação é da empresa em que você está logado.
+- O prazo conta dias úteis pelo calendário da empresa. Passado o prazo sem resposta, a reclamação aparece como **vencida**.
+- O valor recuperado abate o custo da garantia nos indicadores do pós-venda.
+- A reclamação contra a transportadora não soma de novo, no valor reclamado dos indicadores, o prejuízo que já estava na reclamação do fornecedor.
+
+## Telas relacionadas
+
+- **[VAVR0200 (Conferência e Aviso de Recebimento)](/suprimento/vavr0200):** onde as divergências da entrega e as fotos nascem.
+- **[VAVF0300 (Avaliação de Fornecedores)](/inspecao/vavf0300):** as divergências também pesam no IQF.
