@@ -1,0 +1,91 @@
+---
+sidebar_position: 6
+title: "VINS0300 — Lotes de Inspeção"
+description: "Fila da inspeção por prioridade da produção, plano de amostragem, resultados, decisão de uso, reclamação e CAPA a partir do lote."
+---
+
+# VINS0300 — Lotes de Inspeção
+
+> A tela central da inspeção: a fila dos lotes, os resultados da amostra e a decisão de uso que libera ou retém o material.
+
+## Objetivo
+
+Inspecionar o material que chegou do fornecedor, o que sai de uma etapa da produção e o produto final. A tela põe primeiro o que está segurando a produção e mostra tudo o que o inspetor precisa para decidir: o plano de amostragem, quem espera o item, o histórico do fornecedor e as fotos da chegada.
+
+## De onde vêm os lotes
+
+| Origem | Como nasce |
+|--------|------------|
+| **Recebimento** | Sozinho, na conferência da chegada ([VAVR0200](/suprimento/vavr0200)) e na entrada da nota, quando o item tem roteiro de inspeção. O material fica no almoxarifado de inspeção até a decisão. |
+| **Processo** | Na criação da OF, para cada etapa que tem plano de inspeção. |
+| **Manual, final ou devolução** | Pelo botão **Novo lote manual**: origem, item, fornecedor, quantidade, almoxarifado de inspeção e lote ou corrida. |
+
+## A fila da inspeção
+
+No topo ficam os indicadores:
+
+| Indicador | O que conta |
+|-----------|-------------|
+| **Produção parada** | Lotes abertos de um item que uma OF já devia estar consumindo. |
+| **Produção precisa** | Lotes abertos de um item que uma OF futura vai usar. |
+| **Em inspeção** | Todos os lotes abertos. |
+| **Esperando mais de 24 h** | Lotes abertos há mais de um dia sem decisão. |
+
+À esquerda fica a fila. Os lotes que seguram a produção vêm primeiro, depois os da OF que começa antes, depois os mais antigos. Cada linha mostra:
+
+- o nome do item e a quantidade;
+- o fornecedor, o pedido e a nota fiscal;
+- há quanto tempo o lote espera e quantas OFs dependem dele;
+- a amostra (n e Ac) ou **Skip-lot**.
+
+Filtre por situação, origem, item e fornecedor, ou busque por número, item, fornecedor, pedido ou nota. **Exportar** leva a lista para planilha ou PDF.
+
+## O lote
+
+Clique no lote para abri-lo à direita. O cabeçalho repete o item, o fornecedor, o pedido, a nota, a prioridade e o tempo de espera. Abaixo dele:
+
+| Quadro | O que mostra |
+|--------|--------------|
+| **Plano de amostragem** | Quantas unidades inspecionar (n), com quantas não conformes ainda se aceita (Ac) e com quantas se rejeita (Re). Mostra também a letra, o NQA, a severidade (normal, apertada ou atenuada), o procedimento com a regra de skip-lot e como está a amostragem com este fornecedor: aceitos seguidos e inspeção suspensa. |
+| **Produção que espera o item** | As OFs abertas que precisam do item, com o início e o que falta, e quanto falta além do estoque livre. |
+| **Histórico do item com o fornecedor** | Os últimos lotes decididos e o resumo de 12 meses: lotes, aceitos e com rejeição. Clique num lote antigo para abri-lo. |
+| **Fotos da chegada** | As fotos tiradas na conferência do recebimento. Clique para baixar. |
+| **Laudos do fornecedor** | Os laudos que o fornecedor mandou para o item. **Vincular** liga o laudo ao lote, **Desvincular** desfaz e **Juntar laudo** envia o laudo que veio com o material. |
+
+## Passo a passo
+
+1. Escolha o lote na fila.
+2. Em **Resultados — unidades**, registre cada característica por unidade da amostra. Para característica medida, a conformidade sai dos limites do plano, e o inspetor escolhe o instrumento usado (veja [VINS0600](/inspecao/vins0600)). *Aceitar tudo* e *Rejeitar tudo* preenchem rápido.
+3. Em **Decisão de uso**, reparta a quantidade do lote entre aceita, restrita, retrabalho, rejeitada e sucata, cada parte com o destino. Informe o tratamento e o motivo.
+
+## Depois da rejeição
+
+Com parte rejeitada ou sucateada, o quadro **Depois da rejeição** leva a reprovação adiante sem sair da tela:
+
+- **Reclamar do fornecedor** abre a reclamação na [VATC0320](/assistencia/vatc0320) com a reprovação, origem *Inspeção*, exigindo devolução com crédito em 5 dias úteis. Depois de aberta, o quadro mostra o número e a situação da reclamação. O botão aparece para quem tem a Assistência no perfil. Se você não tem, não precisa fazer nada: a reprovação já aparece para o comprador em **Divergências a reclamar**, na VATC0320.
+- **Abrir CAPA com a não conformidade** abre a ação corretiva 8D do fornecedor e do item, já com a não conformidade da decisão. Depois de aberta, o quadro mostra a CAPA e a situação. A análise segue na VINS0500.
+
+## Regras da decisão
+
+- As partes têm de somar a quantidade do lote.
+- Aproveitar qualquer parte exige a inspeção completa; rejeitar não.
+- Aceitar tudo num lote recusado pela amostragem exige o tratamento **concessão** e o motivo.
+- Característica **crítica** reprovada recusa o lote mesmo dentro do Ac.
+- A decisão move o estoque na hora: aceita vai para o disponível, rejeitada para a rejeição e sucata é baixada ou transferida.
+- A decisão atualiza a severidade da amostragem e abre a não conformidade quando há parte não aceita ou concessão.
+- Com a inspeção do item **suspensa**, só é possível rejeitar ou devolver.
+- O lote só pode ser cancelado sem estoque retido.
+
+## Observações importantes
+
+- O material no almoxarifado de inspeção só sai pela decisão. O planejamento não conta o rejeitado.
+- A entrega final da OF espera os lotes da ordem decididos.
+- O IQF do fornecedor ([VAVF0300](/inspecao/vavf0300)) lê os lotes decididos.
+- Item que exige laudo e chega sem laudo gera o alerta **Laudo ausente no recebimento** ([VNOT0100](/cadastros/vnot0100)).
+
+## Telas relacionadas
+
+- **[VAVR0200 (Conferência e Aviso de Recebimento)](/suprimento/vavr0200):** onde o lote do recebimento nasce e as fotos são tiradas.
+- **[VATC0320 (Reclamações ao Fornecedor)](/assistencia/vatc0320):** a reclamação aberta a partir da rejeição.
+- **[VINS0600 (Metrologia)](/inspecao/vins0600):** os instrumentos usados nos resultados.
+- **[VSUP0130 (Fornecedor Preferencial por Item)](/compras/vsup0130):** os laudos do fornecedor por item.

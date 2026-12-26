@@ -31,7 +31,10 @@ Comparar preços de vários fornecedores antes de comprar e converter as seleç�
 - Registrar preço não escolhe automaticamente um vencedor: a seleção deve ser confirmada por item.
 - Compare também prazo e condição de pagamento; o menor preço isolado pode não ser a melhor proposta.
 - Gere pedidos somente depois de selecionar todos os itens desejados. Itens sem vencedor continuam pendentes.
-- Evite executar a geração novamente sem conferir os vínculos já criados nas solicitações de origem.
+- A cotação gera pedidos **uma vez só**: um segundo clique em **Gerar pedidos** é recusado com o aviso de que ela já está gerando ou foi encerrada.
+- A linha de solicitação que já foi comprada por outro caminho (direto na [VSUP0300](/compras/vsup0300) ou em outra cotação) fica de fora, com o motivo. Se nenhuma linha virar pedido, a cotação continua aberta.
+- Se a geração parar no meio (falha ao gravar o pedido de um dos fornecedores), a cotação volta a ficar aberta e um novo clique em **Gerar pedidos** gera só os pedidos que faltam; os já gerados aparecem no aviso. Se um desses pedidos ficou em **rascunho** (não seguiu para a aprovação), o aviso diz isso: envie-o para a aprovação na [VPDC0200](/suprimento/vpdc0200).
+- Linha de solicitação já atendida não entra em cotação nova.
 
 ## Telas relacionadas
 

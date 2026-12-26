@@ -27,7 +27,7 @@ Gerenciar o ciclo de vida completo dos títulos a pagar. A tela opera em dois mo
 5. Preencha os dados do título: Número do Documento, Fornecedor, Emissão, Vencimento, Valor Bruto, Desconto, Parcelas.
 6. Opcionalmente, vincule a Plano de Contas (VFIN0120) e Centro de Custo (VFIN0130).
 7. Clique em **Salvar**. O título entra com status "pendente".
-8. Para aprovar, clique em **Aprovar** na linha do título.
+8. Para aprovar, clique em **Aprovar** na linha do título. Se a empresa ligou a regra "Exigir que outra pessoa aprove o título lançado à mão" (o administrador marca no topo da carteira), quem digitou o título não o aprova, nem sendo administrador: a aprovação fica com outra pessoa do financeiro. Rejeitar continua livre, e os títulos que vêm da nota de entrada, do pedido de compra ou do frete não entram na regra. A regra vem desligada.
 9. Para rejeitar, clique em **Rejeitar** e informe o motivo.
 10. Para baixar, clique em **Baixar**. O painel de baixa se expande inline:
     - Selecione a **Conta Bancaria** (de VFIN0100).
@@ -75,6 +75,7 @@ Na carteira, o botão **Programação (PDF)** gera a programação de pagamentos
 - A baixa parcial e suportada: o valor pago pode ser menor que o valor do título. O status muda para "parcial" e o saldo remanescente permanece em aberto.
 - O dashboard de aging no topo reflete os filtros ativos e atualiza em tempo real.
 - Títulos aprovados podem ser baixados; títulos pendentes precisam ser aprovados primeiro.
+- **Código de barras incluído ou trocado depois da aprovação devolve o título para a aprovação** (VFIN0610, aba de pagamentos): quem aprovou não tinha visto aquele boleto. Regravar o mesmo código não muda nada.
 - O cancelamento e irreversível — certifique-se antes de confirmar.
 - Os status são exibidos com pills coloridas: verde = pago, azul = aprovado, âmbar = pendente, vermelho = cancelado.
 

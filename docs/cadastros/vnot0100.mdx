@@ -40,6 +40,13 @@ Configurar alertas internos por evento, usuário, papel ou departamento e acompa
 | Destinatário | Usuário, papel ou departamento interno |
 | Antecedência / limites | Critérios adicionais para eventos que trabalham com prazo, quantidade ou valor |
 
+## Alertas da chegada de material
+
+| Alerta | Para quem | Quando aparece | Quando se resolve |
+|--------|-----------|----------------|-------------------|
+| **Falta de material para OF liberada** | Produção e compras | O material de uma OF liberada ou em andamento, que começa dentro da antecedência (padrão 7 dias), não está coberto pelo que já foi reservado para ela nem pelo estoque livre. Mostra quanto falta, quanto está em inspeção e o pedido de compra a caminho, com a previsão. | Quando o material fica coberto, a OF termina ou sai da antecedência. |
+| **Laudo ausente no recebimento** | Compras e qualidade | Um lote de inspeção do recebimento está aberto, o item exige laudo e nenhum laudo pendente ou aprovado foi ligado ao lote ou ao pedido. | Quando o laudo é juntado ou o lote é decidido. |
+
 ## Observações importantes
 
 - A tela não permite digitar um endereço externo: os destinatários vêm dos usuários, papéis e departamentos da própria empresa.

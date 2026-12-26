@@ -1,65 +1,167 @@
 ---
 sidebar_position: 3
 title: "VCON0200 — Contratos Fornecedores"
-description: "Gestão de contratos de fornecimento com operação em modo dual: cadastro e consulta integrados."
+description: "Contrato de fornecimento: quantidades e preços acordados, saldo de cada item, pedido ou título gerado sozinho no dia útil, renovação automática e reajuste pelo índice."
 ---
 
 # VCON0200 — Contratos Fornecedores
 
-> Tela de gestão de contratos de fornecimento operando em modo dual, integrando cadastro e consulta em uma única interface.
+> Registre o contrato de fornecimento (o que foi acordado comprar, a que preço e até quando) e acompanhe o saldo de cada item. Programe o que o sistema faz sozinho: o **pedido de compra** (material) ou o **título a pagar** (serviço) no dia útil combinado, a **renovação automática** no fim da vigência e o **reajuste** dos preços pelo índice (IPCA, IGP-M, INPC e outros).
 
 ## Objetivo
 
-Permitir a gestão completa dos contratos de fornecimento com fornecedores, operando em **modo dual**: a mesma tela funciona tanto como cadastro (para criar e editar contratos) quanto como consulta (para pesquisar e visualizar contratos existentes). O contrato estabelece condições comerciais, preços, quantidades e prazos acordados com o fornecedor, servindo como base para a emissão de pedidos de compra. O controle de saldo contratual garante que os pedidos não excedam o valor ou quantidade acordados.
+Guardar o acordo de fornecimento com o fornecedor — quantidade e preço de cada item por um período — e controlar quanto já foi comprado dele. A consulta dos contratos e a baixa de saldo ficam na mesma tela.
 
-## Pre-requisitos
+## Pré-requisitos
 
-- [VAVR0200 (Fornecedores/Transportadoras)](/suprimento/vavr0200) — Fornecedor deve estar cadastrado e ativo.
-- [VENT0200 (Cadastro de Itens)](/engenharia/vent0200) — Itens que serão incluídos no contrato devem estar cadastrados.
+- [VSUP0500 (Cadastro de Fornecedor)](/compras/vsup0500) — o fornecedor cadastrado e ativo na empresa.
+- [VENT0200 (Cadastro de Itens)](/engenharia/vent0200) — os itens do contrato cadastrados na empresa.
 
 ## Passo a passo
 
-1. Acesse a tela VCON0200 pelo menu Suprimento > Contratos Fornecedores.
-2. No **modo de Cadastro**, clique em **Novo** para criar um novo contrato.
-3. Preencha o **Número do Contrato** (manual ou automático conforme parametrização).
-4. Selecione o **Fornecedor** e o **Tipo de Contrato**.
-5. Defina a **Vigência** do contrato com datas de início e fim.
-6. Na tabela de **Itens do Contrato**, inclua os produtos ou serviços contratados, com preços e quantidades.
-7. Configure o **Cronograma de Entregas** se o contrato prever entregas periódicas.
-8. Anexe o **Documento do Contrato** (PDF, documento assinado) utilizando o botão de upload.
-9. Submeta para **Aprovação** se o tipo de contrato exigir este passo.
-10. No **modo de Consulta**, utilize os filtros para localizar contratos e visualize saldos, pedidos emitidos e status.
+### Criar um contrato
+
+1. Clique em **Novo contrato**.
+2. Na **capa**, informe o **fornecedor**, o **número do contrato**, a **situação** inicial (**Rascunho** ou **Ativo**; quem não tem a permissão de aprovar em Suprimentos grava só em **Rascunho**), a descrição, a moeda, a **vigência** (de / até), o **prazo em meses**, se **renova sozinho** e o **índice de reajuste** (escolhido da lista). Sem "vigência até", o fim é o início mais o prazo.
+3. Em **Linhas do contrato**, inclua cada item: item, máscara (quando o item tem), unidade, **quantidade contratada**, **preço unitário** e pedido mínimo. Clique em **+** para cada linha.
+4. Clique em **Criar contrato**. O contrato criado abre na aba **Programação e reajuste**, para você completar o que o sistema deve fazer sozinho.
+
+### Acompanhar o saldo
+
+Abra o contrato na lista à esquerda (filtre pela situação). Cada linha mostra:
+
+- **Contratada** — o acordado;
+- **Consumida** — o que foi baixado à mão (compras feitas fora do sistema);
+- **Em pedidos** — o que está em pedidos de compra aprovados que apontam para o contrato, já recebido ou não;
+- **Saldo** — contratada menos consumida menos em pedidos.
+
+**Baixar saldo** registra uma compra feita fora do sistema: informe a quantidade e confirme. Só vale para contrato **Ativo** e dentro da vigência, e não passa do saldo.
+
+### Mudar a situação
+
+Abra o contrato, escolha em **Passar para** e clique em **Mudar situação**. Ativar, suspender, encerrar e cancelar são de quem tem a **permissão de aprovar em Suprimentos**: contrato ativo gera pedido aprovado sozinho dentro da alçada. Quem não tem essa permissão vê um aviso no lugar do botão. A lista só traz o que é possível:
+
+| De | Pode ir para |
+|----|--------------|
+| Rascunho | Ativo, Cancelado |
+| Ativo | Suspenso, Encerrado, Cancelado |
+| Suspenso | Ativo, Encerrado, Cancelado |
+| Encerrado / Cancelado | — (situação final) |
+
+Encerrar e cancelar pedem confirmação: o saldo que restou deixa de poder ser usado.
+
+**Encerrar ou cancelar com algo pendente.** O contrato só encerra (ou cancela) se nada dele for entregue ou vencer nos **próximos 30 dias**. A tela recusa e lista o que pende:
+
+| Pendência que impede | Como resolver |
+|----------------------|---------------|
+| Pedido do contrato com **entrega em até 30 dias** e saldo a receber (ou sem data de entrega) | Receba o material ou cancele o saldo da linha. |
+| Pedido do contrato **aguardando aprovação** | Aprove ou cancele o pedido. |
+| Liberação **com falha** ou sendo gerada | Gere de novo ou resolva na programação do contrato. |
+| **Liberação programada** para os próximos 30 dias (contrato ativo) | Aguarde a liberação. |
+| **Título do contrato** em aberto vencendo em até 30 dias | Pague ou acerte o título no contas a pagar. |
+
+Sem pendência, o contrato encerra e:
+
+- o **saldo dos pedidos** do contrato com entrega depois de 30 dias é **cancelado** (a linha que já recebeu algo fica recebida; a que nada recebeu fica cancelada, e o pedido fecha junto);
+- o contrato **não gera mais liberações**;
+- o **histórico** do contrato registra o encerramento (ou cancelamento) e os pedidos cujo saldo saiu.
+
+## Programação e reajuste
+
+Abra o contrato e clique na aba **Programação e reajuste**. O quadro **O que o sistema vai fazer sozinho** resume em frases o que está combinado, com a **próxima liberação** e o **próximo reajuste**.
+
+### 1. Tipo e prazo
+
+- **Material** gera **pedido de compra**; **Serviço** gera **título a pagar** (não passa pelo estoque).
+- **Prazo (meses)** é a duração de cada período.
+- **Renovação automática:** no fim da vigência o contrato ganha mais um período igual, quantas vezes for, até alguém avisar o contrário. A cada renovação, a **quantidade contratada de um período** é somada de novo em cada linha, para o novo período ter saldo.
+- **Avisar que não vamos renovar** (pede confirmação): no fim da vigência o contrato vence e para de liberar. Dá para desfazer com **Voltar a renovar** até lá.
+
+### 2. Reajuste de preço
+
+| Opção | O que acontece |
+|-------|----------------|
+| Sem reajuste | Os preços ficam os do contrato. |
+| IPCA, IGP-M, INPC, IGP-DI, INCC, IPC-Fipe, IPCA-15, Selic, CDI | No dia do reajuste, o sistema junta os meses anteriores do índice (juros sobre juros) e aplica nos preços de todas as linhas. |
+| Percentual fixo combinado | Os preços sobem o percentual informado a cada reajuste. |
+
+- **A cada (meses):** de quantos em quantos meses reajusta (padrão 12).
+- **Próximo reajuste em:** em branco, é o aniversário do contrato.
+- **Índice negativo — Baixa o preço:** sem marcar, índice negativo não reduz o preço.
+- **Contrato em vigor (Ativo ou Suspenso):** mudar o tipo, o prazo, o reajuste, a programação ou o vencimento é de quem tem a **permissão de aprovar em Suprimentos**, porque muda o preço e o que o contrato gera sozinho. Para os demais, os campos ficam travados. **Avisar que não vamos renovar** continua livre.
+- **Lançar à mão** ou **Tirar** um valor na aba **Índices de reajuste** também é de quem aprova em Suprimentos: o valor entra no reajuste de todo contrato que usa o índice. **Buscar no Banco Central agora** é livre.
+- Se algum mês do índice ainda não foi publicado, o reajuste **espera**: o histórico mostra qual mês falta, o preço não muda, e o reajuste é feito assim que o valor chegar.
+
+### 3. Liberação programada
+
+1. **Frequência:** todo mês, a cada 2, 3 ou 6 meses, ou uma vez por ano (ou **Não liberar sozinho**).
+2. **Quando:** no **Nº dia útil** do mês (1º a 23º) ou num **dia fixo** (1 a 31).
+3. **Começa no mês:** o primeiro mês que será liberado.
+4. **Quantidade a cada liberação** de cada linha — 0 não entra. A coluna ao lado mostra o valor de cada liberação.
+5. No **material**, o almoxarifado de entrega; no **serviço**, o vencimento do título (dias depois da liberação).
+6. Clique em **Salvar programação**.
+
+:::info Dia útil é o do calendário industrial
+Feriado, emenda e dia sem expediente do calendário industrial da empresa não contam. Contrato "todo dia 15" com o dia 15 num domingo ou feriado libera no **próximo dia útil**. Dia 31 em mês de 30 dias vira o último dia do mês.
+:::
+
+### O que acontece no dia
+
+- **Material:** sai o **pedido de compra aprovado** — ou **aguardando aprovação** (na [VPDC0200](/suprimento/vpdc0200)), se a alçada ou a classe do fornecedor no IQF exigirem, como no pedido digitado; a lista de liberações mostra a situação de cada pedido —, com o preço do contrato, a data prometida no dia e consumindo o saldo. A nota, a conferência e a entrada no estoque acontecem quando o material chega ([VAVR0200](/suprimento/vavr0200)).
+- **Serviço:** é lançado o **título a pagar** (tipo "CONTRATO") na conta financeira do fornecedor, com o vencimento combinado.
+- Os documentos saem em nome de quem cadastrou o contrato e passam pelas mesmas regras do lançamento à mão (alçada, bloqueio do fornecedor, saldo).
+- Tudo roda sozinho de hora em hora. **Fazer agora o que venceu** adianta. Rodar de novo **não duplica**: cada mês gera um documento só.
+
+### Liberações e histórico
+
+- **Liberações geradas:** o mês, a data, o pedido ou título e o valor. A que não saiu mostra o motivo (sem saldo, fornecedor bloqueado, acima do teto da alçada) e é tentada de novo sozinha **uma vez por dia** — ou na hora, por **Fazer agora o que venceu**, depois de resolver o motivo. Pedido acima do limite da alçada sai **aguardando autorização**, como o digitado.
+- **Histórico do contrato:** cada reajuste (índice, meses usados, percentual, preço antes e depois), renovação, espera de índice e aviso de não renovar.
+
+## Índices de reajuste
+
+O botão **Índices de reajuste** na barra mostra os valores mensais de cada índice dos últimos 24 meses e o acumulado de 12 meses.
+
+- Os valores vêm **sozinhos do Banco Central**, todo dia. **Buscar no Banco Central agora** adianta.
+- **Lançar à mão** um mês — quando o índice ainda não saiu ou o contrato combinou outro valor. O lançado à mão vale **no lugar do oficial, só nesta empresa**; **Tirar** volta ao oficial.
 
 ## Campos
 
-| Campo | Tipo | Obrigatório | Opções | Descrição |
-|-------|------|-------------|--------|-----------|
-| Número do Contrato | texto | Sim | — | Identificador do contrato |
-| Fornecedor | select | Sim | Lista de fornecedores | Fornecedor parte do contrato |
-| Tipo de Contrato | select | Sim | Lista de tipos | Classificação do contrato |
-| Data Início | data | Sim | — | Data de início da vigência |
-| Data Fim | data | Sim | — | Data de término da vigência |
-| Valor Total | número | Não | — | Calculado: soma dos itens x preços x quantidades |
-| Status | select | Não | Em Edição / Pendente Aprovação / Aprovado / Vigente / Encerrado / Cancelado | Situação do contrato |
-| Itens do Contrato | tabela | Sim | — | Produtos/serviços objeto do contrato |
-| Cronograma de Entregas | tabela | Não | — | Datas e quantidades previstas de entrega |
-| Documento Anexo | arquivo | Não | — | Contrato assinado ou termo aditivo digitalizado |
-| Saldo — Quantidade | número | Não | — | Quantidade contratada menos já pedida |
-| Saldo — Valor | número | Não | — | Valor contratado menos já pedido |
+| Campo | Obrigatório | Descrição |
+|-------|-------------|-----------|
+| Fornecedor | Sim | Fornecedor ativo da empresa. |
+| Número do contrato | Sim | Não se repete para o mesmo fornecedor. |
+| Situação | Sim | Nasce Rascunho ou Ativo. |
+| Vigência de / até | De: sim | O fim não pode ser antes do início. Contrato ativo precisa estar dentro dela. |
+| Prazo (meses) | Não | Duração de cada período (1 a 120). Obrigatório para renovar sozinho. |
+| Renovação | Não | Renova sozinho no fim ou não. |
+| Índice de reajuste | Não | Da lista; o percentual fixo se informa na aba Programação e reajuste. |
+| Moeda, descrição, observações | Não | Informativos. |
+| Item / máscara | Sim | Item da empresa; o mesmo item com a mesma máscara entra uma vez só. |
+| UM | Não | Unidade do contrato; o pedido de compra precisa estar na mesma unidade. |
+| Quantidade contratada | Sim | Maior que zero. |
+| Preço unitário | Sim | Maior que zero — é o preço que vai para o pedido de compra. |
+| Pedido mínimo | Não | Entre zero e a quantidade contratada. |
+
+## O contrato no pedido de compra
+
+Na [VPDC0200 (Pedido de Compra)](/suprimento/vpdc0200), o campo **Contrato de fornecimento** da linha oferece só os contratos **ativos do fornecedor do pedido**. O sistema confere:
+
+- o contrato está **ativo** e **dentro da vigência**;
+- é do **mesmo fornecedor** do pedido;
+- tem o **item** (e a máscara) da linha, na **mesma unidade**.
+
+Sem preço informado na linha, vale o **preço do contrato**. Ao **aprovar** o pedido, a quantidade entra em **Em pedidos**; se passar do saldo, a aprovação é recusada com o saldo de cada item. A parte cancelada da linha volta ao saldo. Pedido com linha de contrato não troca de fornecedor — tire o contrato das linhas antes.
 
 ## Observações importantes
 
-- O **modo dual** permite alternar rapidamente entre cadastro e consulta sem sair da tela, agilizando o fluxo de trabalho do comprador.
-- O **Saldo Contratual** e atualizado automaticamente a cada pedido de compra emitido contra o contrato. Quando o saldo se aproxima de zero, o sistema emite um alerta.
-- O **Cronograma de Entregas** e utilizado pela funcionalidade de geração automática de pedidos, criando pedidos de compra nas datas programadas.
-- A **aprovação** do contrato segue o fluxo definido no tipo de contrato. Enquanto não aprovado, pedidos não podem ser emitidos contra o contrato.
-- O **Documento Anexo** e importante para auditoria, armazenando a versão assinada do contrato. Formatos aceitos: PDF, JPG, PNG, DOC.
-- Contratos **Encerrados** naturalmente (por término de vigência) podem ser reabertos como novo aditivo. Contratos **Cancelados** não podem ser reativados.
+- Um contrato **Ativo** precisa de pelo menos uma linha e de vigência não vencida.
+- Um contrato **Suspenso** não aceita linha nova de pedido nem baixa de saldo; volta a valer quando reativado.
+- Só contrato **Ativo** e dentro da vigência libera pedido ou título.
+- Cada empresa vê e usa só os próprios contratos e os próprios valores lançados à mão.
 
 ## Telas relacionadas
 
-- [VAVR0200 (Fornecedores/Transportadoras)](/suprimento/vavr0200): Fornecedores partes nos contratos.
-- [VCON0202 (Cancelamento Itens Contrato)](/suprimento/vcon0202): Cancelamento de itens específicos do contrato.
-- [VCON0400 (Consulta Contratos)](/suprimento/vcon0400): Consulta avançada de contratos com 13 filtros.
-- [VPDC0200 (Pedido de Compra)](/suprimento/vpdc0200): Pedidos de compra emitidos contra o contrato.
-- [VENT0200 (Cadastro de Itens)](/engenharia/vent0200): Itens incluídos nos contratos.
+- [VSUP0500 (Cadastro de Fornecedor)](/compras/vsup0500): o fornecedor do contrato.
+- [VPDC0200 (Pedido de Compra)](/suprimento/vpdc0200): pedidos que usam o contrato.
+- [VENT0200 (Cadastro de Itens)](/engenharia/vent0200): os itens do contrato.
+- [VAVR0200 (Conferência e Aviso de Recebimento)](/suprimento/vavr0200): a chegada do material do pedido gerado.

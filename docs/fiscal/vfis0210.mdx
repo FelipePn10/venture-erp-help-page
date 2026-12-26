@@ -111,6 +111,9 @@ A VFIS0210 permite registrar NF-e de entrada no ERP — documentos fiscais emiti
 
 ## Observações importantes
 
+- **Nota de pedido de compra e conferência do recebimento:** a nota pode ser aprovada antes da conferência na [VAVR0200](/suprimento/vavr0200). Nesse caso o pedido fica na fila do recebimento até ser conferido, e o que não chegou bom sai do estoque na conferência. Se a empresa ligou a regra **Exigir a conferência antes de aprovar a nota**, a aprovação é recusada enquanto a doca não conferir o material.
+- **Cancelar nota já conferida:** se o recebimento já conferiu o material que a nota lançou, a nota não pode ser cancelada. Acerte com uma nota complementar ou de devolução.
+
 - **Chave de Acesso:** A consulta pela chave de 44 dígitos so funciona para NFe (modelo 55) que estejam autorizadas na SEFAZ. Notas canceladas, inutilizadas ou de modelos antigos (1, 1A, 2, 4) não podem ser consultadas por este metodo.
 - **Upload XML:** O sistema aceita XML no padrão NFe (leiaute 4.00). Certifique-se de que o arquivo não esta corrompido e que o schema XSD e valido. XMLs de NFCe (modelo 65) também são aceitos.
 - **Vinculação de Produtos:** No modo Chave 44 ou Upload XML, o sistema tenta casar os itens da nota com produtos da base pelo código EAN/GTIN ou pelo NCM + descrição. Itens não encontrados são marcados em amarelo e exigem vinculação manual antes da aprovação.

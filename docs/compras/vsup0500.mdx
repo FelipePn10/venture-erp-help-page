@@ -1,45 +1,92 @@
 ---
 sidebar_position: 1
 title: "VSUP0500 — Cadastro de Fornecedor"
-description: "Cadastrar fornecedores e transportadoras com dados fiscais e comerciais organizados em pastas."
+description: "Quem é o fornecedor, como você compra dele, como recebe a mercadoria e como paga: dados fiscais, compras, financeiro, endereços, contatos, documentos, bloqueios e histórico."
 ---
 
 # VSUP0500 — Cadastro de Fornecedor
 
-> Cadastrar **fornecedores e transportadoras** com todos os dados fiscais e comerciais, organizados em pastas. Alimenta o Pedido de Compra e a NF de entrada com defaults automáticos.
+> Reúne **quem é o fornecedor, como você compra dele, como recebe a mercadoria e como paga**. Pedido de compra, cotação, recebimento, nota de entrada e pagamento usam este cadastro.
 
 ## Objetivo
 
-Manter o cadastro de fornecedores/transportadoras (endereço, telefones, e-mails, vencimentos, contatos, empresas), reaproveitando condição de pagamento, transportadora e região do módulo de Cliente.
+Manter o cadastro completo e conferido do fornecedor: CNPJ conferido na Receita, dados fiscais, condições de compra, contas para pagamento, documentos com validade e o histórico de cada alteração.
 
-## Pré-requisitos
+## O cabeçalho
 
-- **Tipos de fornecedor** cadastrados (VSUP0510) — obrigatório para criar o fornecedor.
+O topo da tela mostra:
+
+- a situação do fornecedor (ativo, bloqueado e o que está bloqueado);
+- a situação do CNPJ na Receita;
+- o **IQF** com a classe (A, B, C ou D), calculado na [VAVF0300](/inspecao/vavf0300), quando o fornecedor tem recebimentos avaliados;
+- as **pendências** do cadastro. Clique numa pendência para ir direto à aba onde ela se resolve.
 
 ## Passo a passo
 
-1. Acesse **VSUP0500** e clique em **Novo**.
-2. Na aba **Dados**, informe **Razão social**, tipo de pessoa (Jurídica/Física), **CNPJ/CPF** (com validação de dígito), **Inscrição Estadual**, **Tipo de fornecedor**, **Tipo de frete** e **Contribuinte de ICMS**. Use **🔎 CNPJ** para pré-preencher pela Receita.
-3. Preencha o **Endereço** (a UF do endereço é usada na consulta SEFAZ).
-4. Nas pastas, adicione **telefones**, **e-mails**, **vencimentos**, **contatos** e o **vínculo por empresa** (conta financeira, IPI, tipo de NF, tabela de preço de compra). A **Tab. preço compra** é escolhida pela busca, pelo código ou pela descrição da tabela cadastrada na [VSUP0120](/compras/vsup0120); a grade mostra a descrição com o código entre parênteses. O **Tipo NF default** também é escolhido pela busca, pela descrição do tipo de nota, e a grade mostra o nome dele. Depois de gravar, a tela continua na mesma pasta.
-5. Salve. Use **Bloquear/Desbloquear** para controlar a situação de faturamento.
-6. **Consulta SEFAZ** grava a situação cadastral (Liberado/Bloqueado) no fornecedor.
+1. **Novo fornecedor, aba Dados:** informe a razão social, o nome fantasia, o tipo de pessoa e o CNPJ ou CPF.
+   - A tela confere o dígito do documento e aceita também o CNPJ novo, com letras.
+   - Com o CNPJ válido, **Consultar CNPJ** preenche o nome, a inscrição estadual e o regime. O endereço, o telefone e o e-mail da Receita entram juntos quando você salvar.
+   - O mesmo CNPJ não pode ser cadastrado duas vezes na empresa.
+2. **Aba Fiscal:** informe se é contribuinte de ICMS, as inscrições estadual e municipal e o **regime tributário** (Simples, MEI ou lucro presumido/real).
+   - Com o fornecedor salvo, **Consultar Receita** atualiza a situação cadastral e o regime.
+   - Se o CNPJ estiver baixado ou inapto, a tela avisa, porque a nota desse fornecedor pode ter o crédito do imposto glosado.
+3. **Salvar.** As demais abas abrem depois de salvo.
+4. **Aba Compras:** a condição de pagamento sugerida no pedido, o frete e a homologação.
+   - Os vencimentos ficam aqui, com a **janela de recebimento**: de que horas a que horas o caminhão pode encostar e quanto tempo dura a descarga. O aviso de recebimento ([VAVR0200](/suprimento/vavr0200)) agendado fora da janela é gravado com um aviso.
+   - O vínculo por estabelecimento guarda a conta financeira, o tipo de nota, a tabela de preço de compra e o IPI. A **conta financeira** é a sugerida na nota de entrada desse fornecedor; em branco, vale a **conta financeira padrão** das Configurações.
+5. **Aba Financeiro:** a **forma de pagamento padrão**, que os títulos da nota de entrada e os lançados à mão em contas a pagar herdam quando não têm forma informada, e as **contas e chaves PIX**.
+   - A conta marcada como **principal** é a única usada na remessa de pagamento ao banco.
+   - **Conta nova ou alterada precisa ser confirmada por outra pessoa.** Toda inclusão e toda troca de banco, agência, conta, titular ou chave PIX deixa a conta como **Aguardando confirmação**. Quem confirma é alguém do financeiro com a permissão de aprovar, e nunca quem incluiu ou alterou a conta desde a última confirmação (nem quem só corrigiu o titular), nem sendo administrador. Antes de clicar em **Confirmar**, confira os dados com o fornecedor por um canal que você já conhece (o telefone do cadastro, não o do e-mail que pediu a troca). Enquanto a conta não é confirmada, os títulos pagos por PIX ou transferência ficam fora da remessa, com o aviso. Boleto não depende da conta e segue normalmente.
+   - Se a conta é de outra pessoa ou empresa, informe o nome e o CPF/CNPJ do titular.
+   - Fornecedor que recebe por PIX ou transferência precisa ter uma conta principal.
+6. **Abas Endereços e Contatos:** os endereços comercial, de cobrança e de coleta/entrega; o telefone e o e-mail gerais; e as pessoas de contato. O contato marcado para **pedido de compra** recebe o pedido por e-mail.
+7. **Aba Documentos:** CND federal, CNDT, CRF do FGTS, ISO, licença ambiental, alvará e outros, com a validade e o arquivo anexado.
+   - A situação de cada documento aparece como *Vigente*, *Vence em breve* ou *Vencido*.
+   - Antes de um documento vencer, o sistema avisa quem assina o alerta de documento do fornecedor.
+8. **Aba Histórico:** mostra quem mudou o quê, quando e por quê, inclusive bloqueios e contas bancárias. O histórico não pode ser apagado.
+
+## Bloquear e liberar
+
+O botão **Bloquear…** pede o que fica bloqueado e o motivo, que fica registrado no histórico:
+
+| Bloqueio | O que impede |
+|----------|--------------|
+| **Novas compras** | Impede pedido de compra (criar, trocar para este fornecedor e aprovar), convite em cotação, geração de pedido pela cotação, pela requisição ou pela sugestão do MRP, e liberação de serviço de terceiro. O que já foi pedido ainda é recebido e pago. |
+| **Recebimento** | Impede aprovar a nota de entrada do fornecedor e receber material pelo pedido de compra ou pela consignação. |
+| **Pagamento** | Deixa os títulos dele fora da remessa ao banco. |
+| **Tudo** | Aplica os três bloqueios. |
+
+**Liberar** desfaz o bloqueio. Bloquear é de quem cadastra fornecedor; **liberar é de quem tem a permissão de aprovar em Suprimentos**, porque destrava compra, recebimento ou pagamento. O mesmo vale para **Desbloquear** o fornecedor de um item na [VSUP0130](/compras/vsup0130). Fornecedor **inativo** também não é comprado nem recebido.
+
+**Inativar o fornecedor** (desmarcar **Ativo**) só é aceito quando ele não gera mais compra nesta empresa. A tela recusa e lista o que falta resolver:
+
+| Impede inativar | Como resolver |
+|-----------------|---------------|
+| Contrato **ativo** ou **suspenso** | Encerre ou cancele o contrato na [VCON0200](/suprimento/vcon0200). |
+| Pedido **aguardando aprovação** | Aprove ou cancele o pedido. |
+| Pedido com **saldo a receber** | Receba o saldo ou cancele-o no pedido. |
+
+Título a pagar e reclamação ao fornecedor em aberto **não impedem**: o financeiro e a cobrança continuam. A tela avisa quantos existem ao salvar.
 
 ## Regras de negócio
 
-- **Inscrição Estadual obrigatória**, exceto para transportadoras e redespacho.
-- **MEI** não pode ser marcado para Pessoa Física.
-- **Registro M.A.** (Ministério da Agricultura) deve seguir o formato `AA-99999-9`.
-- **Documento duplicado** → o sistema retorna conflito indicando o fornecedor existente.
+- **Simples Nacional:** na entrada da nota, se o fornecedor é optante do Simples (ou MEI) e a nota retém PIS, COFINS, CSLL ou IR, a conferência avisa antes de aprovar, porque optante não sofre essas retenções. INSS e ISS podem ser retidos de optante e não entram no aviso.
+- **CNPJ com letras:** fornecedor com o CNPJ novo, alfanumérico, ainda não cabe no arquivo de pagamento do banco. O título dele aparece como pendente, com o aviso; pague-o pelo internet banking.
+- **Classe do IQF:** o fornecedor classe C precisa de autorização superior para ser comprado. O D pode ser bloqueado, conforme os critérios da [VAVF0300](/inspecao/vavf0300).
 
-## Observações importantes
+## Pendências do cadastro
 
-- Diferente do cliente, o fornecedor **tem atualização** (edição do cadastro).
-- A condição de pagamento, o tipo de frete, a conta financeira e a tabela de preço do vínculo são sugeridos automaticamente no Pedido de Compra, no pedido gerado pela requisição e no gerado pela cotação.
-- Exportação da lista em Excel/PDF/CSV.
+O botão **Pendências** da barra lista todos os fornecedores com algo a resolver:
+- **Trava** é o que impede um processo: pagamento por PIX sem conta, contribuinte sem inscrição ou CNPJ irregular.
+- **Atenção** é o que atrapalha: falta de endereço, falta de e-mail para o pedido, CNPJ sem conferência há 6 meses e documento vencido ou vencendo.
+
+## Configurações
+
+O botão **Configurações** da barra reúne os tipos de fornecedor, os tipos de contato e os parâmetros de compras da empresa. Entre eles estão com quantos dias de antecedência avisar do documento a vencer (padrão: 30) e a **conta financeira padrão**, sugerida na nota de entrada do fornecedor que não tem conta no vínculo.
 
 ## Telas relacionadas
 
-- **[VSUP0510 (Apoio de Fornecedores)](/compras/vsup0510):** tipos e parâmetros.
-- **[VPDC0200 (Pedido de Compra)](/suprimento/vpdc0200):** usa os defaults do fornecedor.
-- **[VFIS0210 (NF-e de Entrada)](/fiscal/vfis0210):** casa o CNPJ do emitente ao fornecedor.
+- **[VSUP0130 (Fornecedor Preferencial por Item)](/compras/vsup0130):** os itens que o fornecedor vende.
+- **[VPDC0200 (Pedido de Compra)](/suprimento/vpdc0200):** usa as condições e a classe do fornecedor.
+- **[VFIS0210 (NF-e de Entrada)](/fiscal/vfis0210):** reconhece o fornecedor pelo CNPJ do emitente.
+- **[VAVF0300 (Avaliação de Fornecedores)](/inspecao/vavf0300):** o IQF e a homologação.
